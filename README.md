@@ -1,4 +1,4 @@
-# Journey D — Discover My Reward
+# RewardDis — Discover My Reward
 
 Product requirements and technical architecture for an AI shopping assistant using the OpenAI Responses API.
 
