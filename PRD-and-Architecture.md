@@ -2,7 +2,7 @@
 ## Product requirements and technical architecture
 
 **Status:** MVP proposal  
-**Market and currency:** Singapore, SGD (S$)  
+**Market and currency:** Singapore, SGD (S$) && Malaysia, MYR (RM)  
 **Primary scenario:** “I just got my first paycheck and want to treat myself to something under S$150, but I don’t know what.”  
 **Audience:** Product, design, engineering, data, merchandising, trust and safety
 
