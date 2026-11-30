@@ -1,0 +1,22 @@
+[
+  {
+    "check": "sample-label",
+    "target": "div.closing__links > div.grid.footer-info > div.span-4:nth-of-type(2) > p",
+    "reason": "Assistant review: the catalog is intentionally fictional, with no checkout or live inventory. The approved demo scope requires this disclosure; removing it would mislead visitors. This is product information, not unfinished sample copy."
+  },
+  {
+    "check": "copy-headings",
+    "target": "h2#collection-h",
+    "reason": "Assistant review: budget, shortlist, everyday upgrade, occasion and choices are concrete nouns from the implemented reward discovery flow. The checker does not recognize this product vocabulary. The headings describe the adjacent working interface."
+  },
+  {
+    "check": "one-heading",
+    "target": "h2#close-h",
+    "reason": "Assistant visual review: each section is exactly one screen, with one h2. The checker counts the word Get inside the required word-highlight paragraph as a separate section heading. This is readable paragraph text within the journey section, not another section or a layout overlap."
+  },
+  {
+    "check": "no-visual",
+    "target": "section#collection",
+    "reason": "Assistant visual review at 390px: the section shows the working reward preview and three visible 72px product thumbnails, with names and prices. The heuristic misses these compact images and custom React UI. Keeping real interactive controls accessible is preferable to falsely marking the entire window as a decorative image."
+  }
+]

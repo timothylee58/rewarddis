@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rewarddis",
+  "account_id": "c79685a5e661cd154f67bcd498133507",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-11-27",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS",
+  },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "rewarddis" }],
+  "d1_databases": [
+    {
+      "binding": "SESSIONS_DB",
+      "database_name": "rewarddis-sessions",
+      "database_id": "0f8e7b81-b241-4d75-9e0d-0cd82a2cdaa6",
+      "migrations_dir": "cloudflare/migrations",
+    },
+  ],
+  "vars": {
+    "SESSION_STORE": "d1",
+    "NEXT_PUBLIC_SITE_URL": "https://rewarddis.timothylee-lyy.workers.dev",
+  },
+  "observability": { "enabled": true },
+}

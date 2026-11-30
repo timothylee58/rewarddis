@@ -1,0 +1,155 @@
+import type { Product } from "../domain/contracts";
+import { curatedCatalog } from "./curated-catalog";
+
+// Fictional fixture inventory. Never present this adapter as a live merchant feed.
+const singaporeFixtures: readonly Product[] = [
+  {
+    id: "demo-bottle",
+    title: "Everyday bottle",
+    description: "A reusable bottle for your daily bag.",
+    merchant: "RewardDis demo",
+    category: "drinkware",
+    directions: ["commute"],
+    attributes: ["practical", "reusable"],
+    priceMinor: 2800,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "in_stock",
+  },
+  {
+    id: "demo-pouch",
+    title: "Small essentials pouch",
+    description: "One place for your small everyday items.",
+    merchant: "RewardDis demo",
+    category: "bags",
+    directions: ["commute"],
+    attributes: ["compact", "practical"],
+    priceMinor: 3500,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "in_stock",
+  },
+  {
+    id: "demo-notebook",
+    title: "Pocket notebook",
+    description: "Space to collect ideas while you are out.",
+    merchant: "RewardDis demo",
+    category: "stationery",
+    directions: ["commute", "keepsake", "creative"],
+    attributes: ["compact", "creative"],
+    priceMinor: 1800,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "in_stock",
+  },
+  {
+    id: "demo-headphones",
+    title: "Daily headphones",
+    description: "A demo audio option for the discovery flow.",
+    merchant: "RewardDis demo",
+    category: "audio",
+    directions: ["commute"],
+    attributes: ["practical"],
+    priceMinor: 8900,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "in_stock",
+  },
+  {
+    id: "demo-keyring",
+    title: "Milestone keyring",
+    description: "A small keepsake to carry with you.",
+    merchant: "RewardDis demo",
+    category: "accessories",
+    directions: ["keepsake"],
+    attributes: ["compact"],
+    priceMinor: 2200,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "in_stock",
+  },
+  {
+    id: "demo-journal",
+    title: "Memory journal",
+    description: "A journal for moments you want to remember.",
+    merchant: "RewardDis demo",
+    category: "stationery",
+    directions: ["keepsake", "creative"],
+    attributes: ["creative"],
+    priceMinor: 4200,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "in_stock",
+  },
+  {
+    id: "demo-paint",
+    title: "Watercolour starter set",
+    description: "A small set for trying a new creative routine.",
+    merchant: "RewardDis demo",
+    category: "craft",
+    directions: ["creative"],
+    attributes: ["creative", "compact"],
+    priceMinor: 4800,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "in_stock",
+  },
+  {
+    id: "demo-unavailable",
+    title: "Travel organiser",
+    description: "Unavailable fixture for validation.",
+    merchant: "RewardDis demo",
+    category: "bags",
+    directions: ["commute"],
+    attributes: ["compact"],
+    priceMinor: 6000,
+    currency: "SGD",
+    market: "SG",
+    active: true,
+    availability: "out_of_stock",
+  },
+];
+
+// Independently chosen fictional MY prices in sen, not an exchange-rate conversion.
+const malaysiaFixturePrices: Record<string, number> = {
+  "demo-bottle": 4900,
+  "demo-pouch": 5900,
+  "demo-notebook": 1800,
+  "demo-headphones": 15900,
+  "demo-keyring": 2400,
+  "demo-journal": 3900,
+  "demo-paint": 6500,
+  "demo-unavailable": 7900,
+};
+export const demoCatalog: readonly Product[] = [
+  ...singaporeFixtures.map((product): Product => ({
+    ...product,
+    source: "demo",
+    imageKey: product.id.replace("demo-", ""),
+  })),
+  ...singaporeFixtures.map((product): Product => ({
+    ...product,
+    id: product.id.replace("demo-", "demo-my-"),
+    source: "demo",
+    imageKey: product.id.replace("demo-", ""),
+    market: "MY",
+    currency: "MYR",
+    priceMinor: malaysiaFixturePrices[product.id],
+  })),
+];
+
+export interface CatalogReader {
+  list(): readonly Product[];
+}
+export const demoCatalogReader: CatalogReader = { list: () => demoCatalog };
+// A configured curated catalog replaces fixtures rather than mixing real and fictional items.
+export const catalogReader: CatalogReader = {
+  list: () => (curatedCatalog.length ? curatedCatalog : demoCatalog),
+};
